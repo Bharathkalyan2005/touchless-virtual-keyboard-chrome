@@ -202,6 +202,5 @@ class CursorController {
   }
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = CursorController;
-}
+// Export for browser use
+window.CursorController = CursorController;

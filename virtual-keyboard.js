@@ -272,6 +272,5 @@ class VirtualKeyboard {
   }
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = VirtualKeyboard;
-}
+// Export for browser use
+window.VirtualKeyboard = VirtualKeyboard;

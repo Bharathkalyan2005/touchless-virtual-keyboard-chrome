@@ -178,7 +178,5 @@ class HandTracker {
   }
 }
 
-// Export for use in content script
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = HandTracker;
-}
+// Export for browser use
+window.HandTracker = HandTracker;
