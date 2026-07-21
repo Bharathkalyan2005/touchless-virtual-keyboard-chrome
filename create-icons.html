@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Create Extension Icons</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .icon-preview {
+      display: inline-block;
+      margin: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Extension Icon Generator</h1>
+  <p>Click the button below to generate and download the required icon files for the Chrome extension.</p>
+  
+  <button onclick="generateIcons()">Generate & Download Icons</button>
+  
+  <div id="previews"></div>
+  
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const container = document.getElementById('previews');
+      container.innerHTML = '';
+      
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        
+        // Draw background
+        ctx.fillStyle = '#4285f4';
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw hand icon (simple representation)
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = size / 16;
+        
+        // Palm
+        ctx.beginPath();
+        ctx.arc(size/2, size/2 + size/8, size/4, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Fingers
+        for (let i = 0; i < 5; i++) {
+          const angle = (i - 2) * 0.3;
+          const startX = size/2 + Math.cos(angle) * size/5;
+          const startY = size/2 + size/8 + Math.sin(angle) * size/5;
+          const endX = size/2 + Math.cos(angle) * size/2.5;
+          const endY = size/2 + size/8 + Math.sin(angle) * size/2.5;
+          
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+          
+          // Fingertip
+          ctx.beginPath();
+          ctx.arc(endX, endY, size/16, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        // Preview
+        const wrapper = document.createElement('div');
+        wrapper.className = 'icon-preview';
+        
+        const label = document.createElement('div');
+        label.textContent = `${size}x${size}`;
+        
+        wrapper.appendChild(canvas);
+        wrapper.appendChild(label);
+        container.appendChild(wrapper);
+        
+        // Download
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.textContent = `Download icon${size}.png`;
+        link.style.display = 'block';
+        wrapper.appendChild(link);
+      });
+      
+      // Generate active state icon (green)
+      const activeCanvas = document.createElement('canvas');
+      activeCanvas.width = 48;
+      activeCanvas.height = 48;
+      const activeCtx = activeCanvas.getContext('2d');
+      
+      activeCtx.fillStyle = '#34a853';
+      activeCtx.fillRect(0, 0, 48, 48);
+      
+      // Draw checkmark
+      activeCtx.strokeStyle = '#ffffff';
+      activeCtx.lineWidth = 4;
+      activeCtx.beginPath();
+      activeCtx.moveTo(12, 24);
+      activeCtx.lineTo(20, 32);
+      activeCtx.lineTo(36, 16);
+      activeCtx.stroke();
+      
+      const activeWrapper = document.createElement('div');
+      activeWrapper.className = 'icon-preview';
+      
+      const activeLabel = document.createElement('div');
+      activeLabel.textContent = 'Active (48x48)';
+      
+      activeWrapper.appendChild(activeCanvas);
+      activeWrapper.appendChild(activeLabel);
+      
+      const activeLink = document.createElement('a');
+      activeLink.download = 'icon-active.png';
+      activeLink.href = activeCanvas.toDataURL('image/png');
+      activeLink.textContent = 'Download icon-active.png';
+      activeLink.style.display = 'block';
+      activeWrapper.appendChild(activeLink);
+      
+      container.appendChild(activeWrapper);
+    }
+  </script>
+</body>
+</html>

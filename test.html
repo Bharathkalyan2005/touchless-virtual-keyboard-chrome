@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Touchless Input Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    
+    h1 {
+      color: #333;
+    }
+    
+    .test-section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    
+    .test-section h2 {
+      margin-top: 0;
+      color: #555;
+    }
+    
+    input, textarea, button {
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    
+    button:hover {
+      background: #3367d6;
+    }
+    
+    .link {
+      color: #4285f4;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    
+    .info {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Touchless Virtual Keyboard Test Page</h1>
+  
+  <div class="info">
+    <strong>Instructions:</strong>
+    <ol>
+      <li>Click the extension icon in the toolbar</li>
+      <li>Click "Activate" to enable touchless input</li>
+      <li>Grant camera permission when prompted</li>
+      <li>Use left hand to move cursor and click</li>
+      <li>Use right hand to type in the input fields below</li>
+    </ol>
+  </div>
+  
+  <div class="test-section">
+    <h2>Text Input Test</h2>
+    <input type="text" id="test-input" placeholder="Type here with right hand..." style="width: 300px;">
+    <button onclick="document.getElementById('test-input').value = ''">Clear</button>
+    <p>Current value: <span id="input-value"></span></p>
+  </div>
+  
+  <div class="test-section">
+    <h2>Textarea Test</h2>
+    <textarea id="test-textarea" rows="4" cols="50" placeholder="Type multiple lines here..."></textarea>
+    <button onclick="document.getElementById('test-textarea').value = ''">Clear</button>
+  </div>
+  
+  <div class="test-section">
+    <h2>Button Click Test</h2>
+    <button id="test-button" onclick="handleButtonClick()">Click me with left hand!</button>
+    <p>Click count: <span id="click-count">0</span></p>
+  </div>
+  
+  <div class="test-section">
+    <h2>Link Test</h2>
+    <a href="#" class="link" onclick="handleLinkClick(event)">Click this link with left hand</a>
+    <p>Link clicks: <span id="link-count">0</span></p>
+  </div>
+  
+  <div class="test-section">
+    <h2>Content Editable Test</h2>
+    <div contenteditable="true" style="border: 1px solid #ccc; padding: 10px; min-height: 50px; border-radius: 4px;">
+      Type here with right hand...
+    </div>
+  </div>
+  
+  <script>
+    let clickCount = 0;
+    let linkCount = 0;
+    
+    function handleButtonClick() {
+      clickCount++;
+      document.getElementById('click-count').textContent = clickCount;
+    }
+    
+    function handleLinkClick(event) {
+      event.preventDefault();
+      linkCount++;
+      document.getElementById('link-count').textContent = linkCount;
+    }
+    
+    // Update input value display
+    document.getElementById('test-input').addEventListener('input', function() {
+      document.getElementById('input-value').textContent = this.value;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/**
+ * Content script styles for Touchless Virtual Keyboard extension
+ * Prevents conflicts with page styles
+ */
+
+#touchless-cursor {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+#touchless-keyboard {
+  pointer-events: none !important;
+}
+
+#touchless-keyboard > div > div {
+  pointer-events: none !important;
+}
+
+#touchless-status {
+  pointer-events: none !important;
+  user-select: none !important;
+}
