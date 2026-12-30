@@ -1,5 +1,8 @@
 # Touchless Virtual Keyboard & Cursor - Chrome Extension
 
+![Project showcase: Touchless Virtual Keyboard](docs/portfolio-cover.svg)
+
+
 A Chrome extension that enables touchless computer interaction using webcam hand tracking. Control web pages with hand gestures - left hand for cursor movement, right hand for virtual keyboard typing.
 
 ## Features
